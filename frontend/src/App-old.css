@@ -1,0 +1,391 @@
+/* ────────────────────────────────────────────
+   Global reset & tokens
+──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary:       #6366f1;
+  --primary-dark:  #4f46e5;
+  --primary-light: #e0e7ff;
+  --success:       #10b981;
+  --error:         #ef4444;
+  --bg:            #f1f5f9;
+  --surface:       #ffffff;
+  --border:        #e2e8f0;
+  --text:          #1e293b;
+  --text-muted:    #64748b;
+  --radius:        10px;
+  --shadow:        0 2px 16px rgba(0,0,0,.08);
+  --header-h:      64px;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ────────────────────────────────────────────
+   Layout scaffold
+──────────────────────────────────────────── */
+.app         { display: flex; flex-direction: column; min-height: 100vh; }
+.app-main    { flex: 1; display: flex; justify-content: center; padding: 2rem 1rem 5rem; }
+
+/* ────────────────────────────────────────────
+   Header
+──────────────────────────────────────────── */
+.app-header {
+  height: var(--header-h);
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -.3px;
+}
+.logo-icon { font-size: 1.5rem; }
+
+/* Step nav */
+.step-nav  { display: flex; align-items: center; gap: .5rem; }
+.step-divider {
+  width: 40px; height: 2px;
+  background: rgba(255,255,255,.35);
+  border-radius: 2px;
+}
+.step-btn {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  background: rgba(255,255,255,.15);
+  border: 2px solid rgba(255,255,255,.3);
+  color: rgba(255,255,255,.85);
+  padding: .35rem .9rem;
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.step-btn:hover,
+.step-btn.active {
+  background: #fff;
+  border-color: #fff;
+  color: var(--primary-dark);
+}
+.step-num {
+  width: 20px; height: 20px;
+  background: currentColor;
+  color: var(--primary);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.step-btn.active .step-num,
+.step-btn:hover .step-num { background: var(--primary); color: #fff; }
+
+/* ────────────────────────────────────────────
+   Card
+──────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem 2rem 2.5rem;
+  width: 100%;
+  max-width: 780px;
+}
+.card-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  padding-bottom: .75rem;
+  border-bottom: 2px solid var(--border);
+}
+
+/* ────────────────────────────────────────────
+   Form fields
+──────────────────────────────────────────── */
+.field        { display: flex; flex-direction: column; margin-bottom: 1.1rem; }
+.field label  { font-size: .82rem; font-weight: 600; color: var(--text-muted); margin-bottom: .35rem; letter-spacing: .3px; text-transform: uppercase; }
+
+.field input,
+.field select {
+  padding: .6rem .85rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: .95rem;
+  color: var(--text);
+  background: #fff;
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+}
+.field input:focus,
+.field select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+.input-error                  { border-color: var(--error) !important; }
+.field-error                  { font-size: .78rem; color: var(--error); margin-top: .3rem; }
+
+/* ────────────────────────────────────────────
+   Buttons
+──────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .6rem 1.4rem;
+  border-radius: 8px;
+  font-size: .92rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background .2s, color .2s, border-color .2s, transform .1s;
+}
+.btn:active  { transform: scale(.97); }
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  width: 100%;
+  justify-content: center;
+  margin-top: .4rem;
+  padding: .75rem;
+  font-size: 1rem;
+}
+.btn-primary:hover    { background: var(--primary-dark); }
+.btn-primary:disabled { opacity: .6; cursor: not-allowed; }
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.btn-outline:hover { background: var(--primary-light); }
+
+/* Delete icon button */
+.btn-icon {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: .7rem;
+  transition: background .15s;
+}
+.btn-delete { background: #fee2e2; color: var(--error); }
+.btn-delete:hover { background: #fca5a5; }
+
+/* ────────────────────────────────────────────
+   Alerts
+──────────────────────────────────────────── */
+.alert {
+  padding: .7rem 1rem;
+  border-radius: 8px;
+  font-size: .88rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+.alert-success { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+.alert-error   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+/* ────────────────────────────────────────────
+   Filter bar (Summary)
+──────────────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.5rem;
+}
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+.filter-group label {
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .3px;
+}
+.filter-group select {
+  padding: .45rem .75rem;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  font-size: .88rem;
+  color: var(--text);
+  background: #fff;
+  outline: none;
+}
+.filter-group select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-light);
+}
+.ml-auto { margin-left: auto; }
+
+/* Toggle group */
+.toggle-group {
+  display: flex;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+.toggle-btn {
+  padding: .38rem .85rem;
+  border: none;
+  background: transparent;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.toggle-btn + .toggle-btn { border-left: 1.5px solid var(--border); }
+.toggle-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+.toggle-btn:hover:not(.active) { background: var(--primary-light); color: var(--primary-dark); }
+
+/* ────────────────────────────────────────────
+   Table
+──────────────────────────────────────────── */
+.table-wrapper { overflow-x: auto; }
+
+.expense-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+}
+.expense-table th,
+.expense-table td {
+  padding: .65rem .9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.expense-table th {
+  background: var(--bg);
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  color: var(--text-muted);
+}
+.expense-table tbody tr:hover { background: #f8fafc; }
+.text-right  { text-align: right !important; }
+.text-center { text-align: center !important; }
+
+.tfoot-label { font-weight: 700; text-align: right; color: var(--text-muted); }
+.tfoot-total { font-weight: 700; font-size: .95rem; color: var(--text); }
+
+.expense-table tfoot td { border-top: 2px solid var(--border); border-bottom: none; }
+
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: .2rem .6rem;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+/* ────────────────────────────────────────────
+   Chart
+──────────────────────────────────────────── */
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+.chart-container canvas { max-width: 340px; max-height: 340px; }
+
+.chart-legend-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.chart-legend-item {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .88rem;
+}
+.legend-dot {
+  width: 12px; height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.legend-cat  { flex: 1; color: var(--text); }
+.legend-val  { font-weight: 600; color: var(--text); min-width: 80px; text-align: right; }
+.legend-pct  { color: var(--text-muted); min-width: 45px; text-align: right; }
+
+/* ────────────────────────────────────────────
+   Misc
+──────────────────────────────────────────── */
+.period-label {
+  font-size: .88rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+.section-sub {
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 1.5rem 0 .75rem;
+}
+.loading-text { color: var(--text-muted); font-size: .9rem; }
+.empty-text   { color: var(--text-muted); font-size: .9rem; text-align: center; padding: 2rem 0; }
+
+/* Floating action bar */
+.fab-bar {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+}
+.fab-bar .btn { box-shadow: 0 4px 12px rgba(99,102,241,.3); }
+
+/* ────────────────────────────────────────────
+   Responsive
+──────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .card          { padding: 1.25rem 1rem 2rem; }
+  .header-inner  { padding: 0 .8rem; }
+  .filter-bar    { flex-direction: column; align-items: stretch; }
+  .ml-auto       { margin-left: 0; }
+  .chart-container canvas { max-width: 260px; max-height: 260px; }
+}
